@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cq5tj1snjrwne"]
+
+[ext_resource type="Texture2D" uid="uid://bhtypgfg0d77y" path="res://art/playerGrey_up1.png" id="1_dqkch"]
+[ext_resource type="Texture2D" uid="uid://dvsm8n4benxe5" path="res://art/playerGrey_up2.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://cpeyb68aly3bc" path="res://art/playerGrey_walk1.png" id="3_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://ctlg3rxrj1pr1" path="res://art/playerGrey_walk2.png" id="4_fjrip"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smehm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dqkch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qlg0r")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fjrip")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dqkch"]
+radius = 18.0
+height = 60.0
+
+[node name="player" type="CharacterBody2D" unique_id=1277072841]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2114269472]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_smehm")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1043504329]
+shape = SubResource("CapsuleShape2D_dqkch")

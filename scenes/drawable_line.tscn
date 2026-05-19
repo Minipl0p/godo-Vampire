@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bb7wyngljner8"]
+
+[ext_resource type="Script" uid="uid://d0vif8tckdfi0" path="res://drawable_line.gd" id="1_4ly2d"]
+
+[node name="drawableLine" type="Node2D" unique_id=736700021]
+script = ExtResource("1_4ly2d")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=2033935677]

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://lnppseslp4nf"]
+
+[ext_resource type="Texture2D" uid="uid://bhtypgfg0d77y" path="res://art/playerGrey_up1.png" id="1_mdl7e"]
+[ext_resource type="Texture2D" uid="uid://dvsm8n4benxe5" path="res://art/playerGrey_up2.png" id="2_qu4a1"]
+[ext_resource type="Texture2D" uid="uid://cpeyb68aly3bc" path="res://art/playerGrey_walk1.png" id="3_70d11"]
+[ext_resource type="Texture2D" uid="uid://ctlg3rxrj1pr1" path="res://art/playerGrey_walk2.png" id="4_cw2d6"]
+
+[sub_resource type="GDScript" id="GDScript_mdl7e"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	position = Vector2(200, 200);
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_khinc"]
+radius = 18.0
+height = 64.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bruh7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mdl7e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qu4a1")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_70d11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cw2d6")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Player" type="Area2D" unique_id=1741060982]
+script = SubResource("GDScript_mdl7e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1313706939]
+shape = SubResource("CapsuleShape2D_khinc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=151169619]
+texture_filter = 1
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_bruh7")
+animation = &"walk"
